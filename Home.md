@@ -6,28 +6,28 @@
 
 This tutorial provides streamlined instructions for using the tool `demuxlet` and `freemuxlet`. For a more detailed description of all of the options available to use with `demuxlet` and `freemuxlet`, please refer to the README. `demuxlet` and `freemuxlet` have several dependencies please refer INSTALL and install all required packages. For detailed compilation instructions, see the `demuxlet/freemuxlet` README.
 
-`demuxlet` and `freemuxlet` are two software tools to deconvolute sample identity and identify multiplets when multiple samples are pooled by barcoded single cell sequencing. If external genotyping data for each sample is available, `demuxlet` would be recommended. On the other hand, if external genotyping data is not available, the genotyping-free version demuxlet, `freemuxlet`, would be recommended. 
+`demuxlet` and `freemuxlet` are two software tools to deconvolute sample identity and identify multiplets when multiple samples are pooled by barcoded single-cell sequencing. If external genotyping data for each sample is available, `demuxlet` would be recommended. On the other hand, if external genotyping data is not available, the genotyping-free version demuxlet, `freemuxlet`, would be recommended. 
 
-To reduce computation time, we need to run `dsc-pileup` before running `demuxlet` and `freemuxlet`. `dsc-pileup` is a software tool to pileup reads and corresponding base quality for  each overlapping SNPs and each barcode. By using pileup files, it would allow us to run demuxlet/freemuxlet pretty fast multiple times without going over the BAM file again. 
+To reduce computation time, we need to run `dsc-pileup` before running `demuxlet` and `freemuxlet`. `dsc-pileup` is a software tool to pileup reads and corresponding base quality for each overlapping SNPs and each barcode. By using pileup files, it would allow us to run demuxlet/freemuxlet pretty fast multiple times without going over the BAM file again. 
 
 `dsc-pileup` requires the following input files:
 
 1. A SAM/BAM/CRAM file contains sequences produced by the standard 10X sequencing platform, or any other barcoded single cell RNA-seq platform.
 2. A group list file to specify valid droplet set(provided with `--tag-group`).
-3. A VCF/BCF files containing (AC) and (AN) from referenced population (e.g. 1000g).
+3. A VCF/BCF files containing (AC) and (AN) from reference panel (e.g. 1000g or HapMap).
 
 `dsc-pileup` would generate CEL, PLP, VAR and UMI files, and these files would become input files for `demuxlet` and `freemuxlet`. Each of them contains different information: 
 1. CEL file contains the relation table between numerated ID and barcode
 2. PLP file contains piled up read and base quality for each overlapping SNPs and barcode
 3. VAR file contains the position, reference allele and allele frequency for each SNP. 
-4. UMI file contains the position covered by each umi.
+4. UMI file contains the position covered by each UMI.
 
-After running `dsc-pileup`, we could run `demuxlet` by using pileup files and external genotyping data as input. Therefore, `demuxlet` require the following input files:
+After running `dsc-pileup`, we could run `demuxlet` by using pileup files and external genotyping data as input. Therefore, `demuxlet` requires the following input:
 
 1. Pileup files (CEL,VAR and PLP) produced by `dsc-pileup`.
 2. a VCF/BCF file containing the genotype (GT), posterior probability (GP), or genotype likelihood (GL) to assign each barcode to a specific sample (or a pair of samples) in the VCF file.
 
-Since `freemuxlet` is the genotyping-free version `demuxlet`, it would only require pileup files and number of samples. Therefore, `freemuxlet` require the following input: 
+Since `freemuxlet` is the genotyping-free version `demuxlet`, it would only require pileup files and number of samples. Therefore, `freemuxlet` requires the following input: 
 
 1. Pileup files (CEL, PLP and VAR) from dsc-pileup 
 2. Number of samples
@@ -36,9 +36,10 @@ Since `freemuxlet` is the genotyping-free version `demuxlet`, it would only requ
 
 ### 2.1. Installing dependencies ###
 
-First, install required dependencies for MacOS and linux: 
-* MacOS: autoconf, automake, libtool, xz, curl
-* linux: autoconf, automake, libtool, libbz2-dev, liblzma-dev, zlib1g-dev
+First, install the required dependencies: 
+* CMAKE >=2.8.4
+* htslib
+* libzip2
 
 ### 2.2. Running dsc-pileup to generate pileup files ###
 
@@ -94,14 +95,14 @@ The freemuxlet software produces three output files.
 The .clust1.samples.gz file contains the assignments of the best droplet type (singlet: `SNG`; doublet: `DBL`; ambiguous: `AMB`) in the `DROPLET.TYPE` column and best sample identity (singlet: `ID1, ID1`; doublet: `ID1, ID2`; ambiguous: `ID1, ID2`) in the `BEST.GUESS` column for each cell barcode identified in the `BARCODE` column along with details of the statistics used to determine the best identity.
 2. The `[prefix].clust1.vcf.gz` file contains the vcf file for each SNP with each sample.
 
-For complete descriptions of the columns in each output file, please see the demuxlet/freemuxlet README.
+For complete descriptions of the columns in each output file, please see the README.
 
 
 ## 3. Analyzing the sample dataset ##
 
 ### 3.1 Create directory and download datasets ###
 
-Now, let's first download the data we need. We are now providing a one-stop-shop to download all of the data you need for the tutorial: https://ucsf.box.com/s/vg1bycvsjgyg63gkqsputprq5rxzjl6k. After downloading and unzipping (it's BIG), you should have a directory called `demuxlet_freemuxlet.tutorial`.
+Now, let's first download the data we need. We are now providing a one-stop-shop to download all of the data you need for the tutorial: https://drive.google.com/drive/folders/1wfnn132vMbZhicpWOZVbR_36YpIiojug?usp=sharing. After downloading and unzipping (it's BIG), you should have a directory called `tutorial_dataset`.
 
 ### 3.2 Run dsc-pileup ###
 
