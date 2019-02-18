@@ -12,8 +12,9 @@ To reduce computation time, we need to run `dsc-pileup` before running `demuxlet
 
 `dsc-pileup` requires the following input files:
 
-1. a SAM/BAM/CRAM file produced by the standard 10x sequencing platform, or any other barcoded single cell RNA-seq (with proper `--tag-UMI` and `--tag-group`) options.
-2. A VCF/BCF files containing (AC) and (AN) from referenced population (e.g. 1000g).
+1. A SAM/BAM/CRAM file contains sequences produced by the standard 10X sequencing platform, or any other barcoded single cell RNA-seq platform.
+2. A group list file to specify valid droplet set(provided with `--tag-group`).
+3. A VCF/BCF files containing (AC) and (AN) from referenced population (e.g. 1000g).
 
 `dsc-pileup` would generate CEL, PLP, VAR and UMI files, and these files would become input files for `demuxlet` and `freemuxlet`. Each of them contains different information: 
 1. CEL file contains the relation table between numerated ID and barcode
@@ -26,22 +27,10 @@ After running `dsc-pileup`, we could run `demuxlet` by using pileup files and ex
 1. Pileup files (CEL,VAR and PLP) produced by `dsc-pileup`.
 2. a VCF/BCF file containing the genotype (GT), posterior probability (GP), or genotype likelihood (GL) to assign each barcode to a specific sample (or a pair of samples) in the VCF file.
 
-Alternatively, `dsc-pileup` could also directly take SAM file without running `dsc-pileup`. In this case, `dsc-pileup` would require the following files:
-
-1. a SAM/BAM/CRAM file produced by the standard 10x sequencing platform, or any other barcoded single cell RNA-seq (with proper `--tag-UMI` and `--tag-group`) options.
-2. a VCF/BCF file containing the genotype (GT), posterior probability (GP), or genotype likelihood (GL) to assign each barcode to a specific sample (or a pair of samples) in the VCF file.
-
 Since `freemuxlet` is the genotyping-free version `demuxlet`, it would only require pileup files and number of samples. Therefore, `freemuxlet` require the following input: 
 
 1. Pileup files (CEL, PLP and VAR) from dsc-pileup 
 2. Number of samples
-
-
-### 1.2. Additional resources ###
-
-The README for demuxlet and freemuxlet is available [here](https://github.com/statgen/demuxlet)
-
-If you have questions about using demuxlet/freemuxlet or suggestions for future releases, please contact jimmie.ye@ucsf.edu.
 
 ## 2. Getting Started ##
 
