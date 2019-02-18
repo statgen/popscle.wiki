@@ -46,7 +46,7 @@ First, install the required dependencies:
 Once installing all packages, you can run `dsc-pileup` with the following command:
 
 ```
-$(POPSCLE_HOME)/bin/popscle dsc-pileup --sam /data/$bam --vcf /data/$ref_vcf --out /data/$pileup
+$(POPSCLE_HOME)/bin/popscle dsc-pileup --sam data/$bam --vcf data/$ref_vcf --out data/$pileup
 ```
 
 Add bam file name for `$bam` and reference population vcf file name for `$ref_vcf`. Use `<(zcat $vcf)` or `<(gzcat $vcf)` if vcf file is compressed
@@ -56,7 +56,7 @@ Add bam file name for `$bam` and reference population vcf file name for `$ref_vc
 After pileup files generated, you could run demuxlet by the following command:
 
 ```
-$(POPSCLE_HOME)/bin/popscle demuxlet --plp /data/$pileup --vcf /data/$external_vcf --field $(GT or GP or PL) --out /data/$filename
+$(POPSCLE_HOME)/bin/popscle demuxlet --plp data/$pileup --vcf data/$external_vcf --field $(GT or GP or PL) --out /data/$filename
 ```
 
 Add pileup files name for `$pileup` and external genotype vcf file name for `$external_vcf`
@@ -66,7 +66,7 @@ The options for `--field` are individual genotypes (GT), posterior probability (
 Alternatively, `demuxlet` could directly take SAM/BAM as input. In this case, you could run demuxlet by the following command:
 
 ```
-$(POPSCLE_HOME)/bin/popscle demuxlet --sam /data/$bam --vcf /data/$external_vcf --field $(GT or GP or PL) --out /data/$filename
+$(POPSCLE_HOME)/bin/popscle demuxlet --sam data/$bam --vcf data/$external_vcf --field $(GT or GP or PL) --out data/$filename
 ```
 
 ### 2.4. demuxlet output ###
@@ -82,7 +82,7 @@ For complete descriptions of the columns in each output file, please see the dem
 Similar to demuxlet, you can run `freemuxlet` by using pileup files as input and by the following command: 
 
 ```
-$(POPSCLE_HOME)/bin/popscle freemuxlet --plp /data/$pileup --nsample $n --out /data/$filename
+$(POPSCLE_HOME)/bin/popscle freemuxlet --plp data/$pileup --nsample $n --out data/$filename
 ```
 
 Similar to demuxlet, add pileup files name for `$pileup`. On the other hand, freemuxlet would need no external genotype but only require number of sample by adding an integer for `$n`.
