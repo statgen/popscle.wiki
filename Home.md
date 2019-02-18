@@ -107,29 +107,30 @@ Now, let's first download the data we need. We are now providing a one-stop-shop
 ### 3.2 Run dsc-pileup ###
 
 ```
-$ cd demuxlet_freemuxlet.tutorial
-$(POPSCLE_HOME)/bin/popscle dsc-pileup --sam /data/jurkat_293t_downsampled_n500_full_bam.bam --vcf /data/ALL.wgs.phase3_shapeit2_mvncall_integrated_v5.20130502.snps_shared.coding_exon_v25.reorder.autosomes.maf1.vcf.gz --out /result/dsc_pileup.jurkat_293t.pooled
+$ cd tutorial_dataset
+$ mkdir result
+$(POPSCLE_HOME)/bin/popscle dsc-pileup --sam data/jurkat_293t_downsampled_n500_full_bam.bam --vcf data/jurkat_293t_exons_only.vcf.withAF.vcf.gz --out result/dsc_pileup.jurkat_293t.pooled
 ```
 
 ### 3.3 Run demuxlet ###
 
 ```
 $ cd demuxlet_freemuxlet.tutorial
-$(POPSCLE_HOME)/bin/popscle demuxlet --plp /result/dsc_pileup.jurkat_293t.pooled --vcf /data/jurkat_293t_exons_only.vcf --field GT --out result/jurkat_293t_demuxlet.pooled
+$(POPSCLE_HOME)/bin/popscle demuxlet --plp result/dsc_pileup.jurkat_293t.pooled --vcf data/jurkat_293t_exons_only.vcf.withAF.vcf.gz --field GT --out result/jurkat_293t_demuxlet.pooled
 ```
 
 Or you could run demuxlet by taking SAM/BAM directly:
 
 ```
-$ cd demuxlet_freemuxlet.tutorial
-$(POPSCLE_HOME)/bin/popscle demuxlet --sam /data/urkat_293t_downsampled_n500_full_bam.bam --vcf /data/jurkat_293t_exons_only.vcf --field GT --out result/jurkat_293t_demuxlet
+$ cd tutorial_dataset
+$(POPSCLE_HOME)/bin/popscle demuxlet --sam data/urkat_293t_downsampled_n500_full_bam.bam --vcf data/jurkat_293t_exons_only.vcf.withAF.vcf.gz --field GT --out result/jurkat_293t_demuxlet
 ```
 
 ### 3.4 Run freemuxlet ###
 
 ```
-$ cd demuxlet_freemuxlet.tutorial
-$(POPSCLE_HOME)/bin/popscle freemuxlet --plp /result/dsc_pileup.jurkat_293t.pooled --nsample 2 --out result/jurkat_293t_freemuxlet.pooled
+$ cd tutorial_dataset
+$(POPSCLE_HOME)/bin/popscle freemuxlet --plp result/dsc_pileup.jurkat_293t.pooled --nsample 2 --out result/jurkat_293t_freemuxlet.pooled
 ```
 
 ### 3.4 Compare the called genotypes vs transcriptome data ###
